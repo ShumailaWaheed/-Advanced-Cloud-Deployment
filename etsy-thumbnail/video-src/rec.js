@@ -19,7 +19,7 @@ const cur=async([x,y])=>s.evaluate(([x,y])=>S.cur(x-6,y-3),[x,y]);
 const clickNav=async t=>{await s.evaluate(()=>S.click());await A.evaluate(t=>[...document.querySelectorAll('#nav button')].find(b=>b.innerText.includes(t)).click(),t);};
 const clickBtn=async t=>{await s.evaluate(()=>S.click());await A.evaluate(t=>[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==t&&b.getBoundingClientRect().width>0).click(),t);};
 const cap=(h,u)=>s.evaluate(([h,u])=>S.cap(h,u),[h,u]);
-const zoom=(z,x,y)=>s.evaluate(([z,x,y])=>S.zoom(z,x*.8283,y*.8283),[z,x,y]);
+const zoom=(z,x,y)=>s.evaluate(([z,x,y])=>S.zoom(z,x*.74667,y*.74667),[z,x,y]);
 await s.evaluate(()=>{document.getElementById('cap').innerHTML='Your whole clinic in <em>one app</em>';document.getElementById('sub').textContent='Stock, expiry, cold chain and compliance in one place'});
 await cur([760,520]);await W(800);
 // screencast
@@ -45,7 +45,7 @@ for(const a of ['plum','navy','wine']){await A.evaluate(a=>document.documentElem
 await A.evaluate(()=>{document.documentElement.dataset.accent='pine';document.documentElement.dataset.theme='dark'});await W(650);
 // S5 phone 11.2-13.2
 await cap('Works on <em>phone &amp; tablet</em>','Same app, responsive layout');
-await s.evaluate(()=>{const w=document.getElementById('win');w.style.opacity=0;w.style.transform='scale(.92)';document.getElementById('ph').classList.add('in')});await W(800);
+await s.evaluate(()=>{for(const id of ['win','lb'])document.getElementById(id).style.transform='translateX(-50px)';document.getElementById('ph').classList.add('in')});await W(800);
 await M.evaluate(()=>{const els=[document.scrollingElement,...document.querySelectorAll('main,#view,.main')];for(const e of els)if(e&&e.scrollHeight>e.clientHeight+50){e.scrollTo({top:420,behavior:'smooth'});break}});await W(1200);
 // End 13.2-15
 await s.evaluate(()=>{document.getElementById('end').classList.add('in');document.getElementById('cap').style.opacity=0});await W(2100);
